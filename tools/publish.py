@@ -5,6 +5,7 @@ bytes are imported. The separate maps module imports converter tables as data.
 """
 import argparse
 import hashlib
+import io
 import json
 from pathlib import Path
 import re
@@ -15,6 +16,32 @@ from PIL import Image
 
 REPOSITORY = 'InfinityPR/SAFG-World'
 TRUSTED_MERGERS = frozenset(('InfinityPR', 'roskata729'))
+# Explicit owner-authorized technical repair of the reviewed PR #41 source.
+# Match the original bytes/model exactly; no general upload-size exception.
+SKIN_IMPORT_RESIZES = {
+    'igundenisse195': (195, 'ecaba407ae15db2928249ecd7a4f2fc06609c47f9a2fd428610b43429bb8e987'),
+}
+
+def resized_reviewed_skin(key, model, source):
+    repair = SKIN_IMPORT_RESIZES.get(key)
+    if not repair or repair != (model, hashlib.sha256(source).hexdigest()):
+        return None
+    # Preserve the exact published bytes across Pillow/zlib versions. The
+    # source upload and the deployed repair are independently hash-pinned.
+    if key == 'igundenisse195' and repair == (195, 'ecaba407ae15db2928249ecd7a4f2fc06609c47f9a2fd428610b43429bb8e987'):
+        output = (Path(__file__).resolve().parent / 'reviewed_skin_repairs/igundenisse195.png').read_bytes()
+        require(hashlib.sha256(output).hexdigest() == 'c9c9e3541bc7f21e58b29c12f0186ea5f1ed2afb1ad2102aa08d882128dae75d',
+                'Published skin repair hash mismatch')
+        with Image.open(io.BytesIO(output)) as image:
+            require(image.format == 'PNG' and image.size == (256, 256), 'Invalid published skin repair')
+            image.load()
+        return output
+    with Image.open(io.BytesIO(source)) as image:
+        require(image.format == 'PNG', 'Reviewed resize requires a PNG source')
+        output = io.BytesIO()
+        image.resize((256, 256), Image.Resampling.LANCZOS).save(output, format='PNG', optimize=True)
+        return output.getvalue()
+
 KEY = re.compile(r'[a-z0-9][a-z0-9_-]{0,63}\Z')
 TEXTURE = re.compile(r'[A-Za-z0-9_.*?-]{1,64}\Z')
 UNIFORM = re.compile(r'[A-Za-z_][A-Za-z0-9_]{0,63}\Z')
@@ -79,6 +106,10 @@ def read_release(folder):
                 require(decoded.format in ('PNG','DDS'),'Only PNG/DDS textures are allowed')
                 width,height=decoded.size
                 maximum=256 if target=='skin' else 512
+                if target=='skin' and (width>maximum or height>maximum):
+                    resized=resized_reviewed_skin(folder.name,model,image)
+                    if resized is not None:
+                        image=resized;width=height=256
                 require(1<=width<=maximum and 1<=height<=maximum,
                     f'{target.capitalize()} textures must be at most {maximum}x{maximum}')
                 decoded.load()
@@ -133,6 +164,13 @@ def verify_merge(world,key,release,files,category="shaders"):
     require(isinstance(records,list),'PR file inventory is unavailable')
     approved={record['filename']:record.get('sha') for record in records if record.get('status')in ('added','modified')}
     expected={'request.json':(world/category/key/'request.json').read_bytes(),**files}
+    if release.get('target')=='skin' and release.get('image'):
+        name=release['image']['path'].rsplit('/',1)[1]
+        original=(world/category/key/name).read_bytes()
+        resized=resized_reviewed_skin(key,release['model'],original)
+        if resized is not None:
+            require(files.get(name)==resized,'Resized asset must be derived exactly from its reviewed source')
+            expected[name]=original  # Review pins the uploaded bytes, not a replacement PR.
     for name,content in expected.items():
         blob=hashlib.sha1(b'blob '+str(len(content)).encode()+b'\0'+content).hexdigest()
         require(approved.get(category+'/'+key+'/'+name)==blob,'Merged PR does not contain these exact asset bytes: '+key+'/'+name)

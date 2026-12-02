@@ -100,3 +100,13 @@ The private publisher creates pinned shader assets and base data, never executab
 
 Standard skin/vehicle liveries only require `request.json` plus one PNG/DDS.
 Omit `fx` to use the server-supplied shader. Custom effects need reviewed FX.
+
+
+### Previously published skin repair
+
+PR #41 (`igundenisse195`, model 195) retains its original reviewed source.
+The validator and publisher accept only that exact source SHA-256 and substitute
+its hash-pinned, already-deployed 256x256 PNG from `tools/reviewed_skin_repairs`.
+This preserves the published release fingerprint and approved PR bytes across
+Pillow/zlib versions. Every other oversized skin remains subject to the 256x256
+limit. Do not delete the release or edit its source under the existing key.
