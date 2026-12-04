@@ -35,7 +35,7 @@ include your game account name where requested, never passwords or payment detai
 3. Click **Fork** near the top right, then **Create fork**. The owner should be
    your GitHub account. If you already have a fork, open that instead.
 4. Your copy's address should look like `github.com/YOUR-NAME/SAFG-World`.
-5. If this is an older fork, select its **main** branch and use **Sync fork →
+5. If this is an older fork, select its **main** branch and use **Sync fork в†’
    Update branch** before starting a new submission. If GitHub reports conflicts,
    ask staff before discarding any of your work.
 6. Open the branch selector (normally labelled **main**). Type a new branch name,
@@ -72,14 +72,14 @@ shaders/my-swat-skin-v1/
 - Standard liveries need no `.fx` upload. Omit `fx` from request.json; the server
   automatically supplies its shared `livery.fx` and `gTexture` binding. Custom
   `kind: effect` submissions still need their own reviewed `.fx` file.
-- A livery requires one PNG or DDS texture: at most **512 × 512 pixels for
-  vehicles**, or **256 × 256 pixels for skins**. Both width and height must fit
+- A livery requires one PNG or DDS texture: at most **512 Г— 512 pixels for
+  vehicles**, or **256 Г— 256 pixels for skins**. Both width and height must fit
   the limit; smaller and rectangular textures are allowed. The file must also
   stay within **4 MiB**. Match the model's texture layout (UVs); an arbitrary picture will
   not automatically fit the skin or vehicle.
 - FX must be UTF-8 text, at most **128 KiB**. Custom effects need testing in MTA;
   passing the file checks does not prove an effect is fast or visually correct.
-- Supply **1–8 actual texture names or targeted patterns** from the model. A lone
+- Supply **1вЂ“8 actual texture names or targeted patterns** from the model. A lone
   `*` is forbidden. Texture names are not the name of your uploaded image.
 - Use simple local filenames such as `livery.fx` and `swat.png`, with lowercase
   extensions. Do not submit remote asset URLs, Lua/JS scripts, executables, or
@@ -111,7 +111,7 @@ reuse the example's PR or the already-published `swat-skin` release key.
 | Field | What to enter |
 | --- | --- |
 | `target` | `skin` for a player skin, or `vehicle` for a donation vehicle |
-| `model` | The exact numeric GTA model ID; no quotation marks. Use a valid skin ID or vehicle ID 400–611 |
+| `model` | The exact numeric GTA model ID; no quotation marks. Use a valid skin ID or vehicle ID 400вЂ“611 |
 | `kind` | `livery` for paint/texture, or `effect` for a custom FX effect |
 | `github` | Your PR's exact URL in the official InfinityPR/SAFG-World repository |
 | `textures` | The actual texture names/patterns to which your shader applies |
@@ -126,11 +126,11 @@ keep `textures`, and set `kind` to `effect`.
 
 ### Add the files through GitHub
 
-1. In your fork on your submission branch, click **Add file → Create new file**.
+1. In your fork on your submission branch, click **Add file в†’ Create new file**.
 2. Enter `shaders/my-swat-skin-v1/request.json` as the filename. Replace the key
    with your own. Slashes create the folders.
 3. Paste and edit the JSON, then **Commit changes** to your submission branch.
-4. Open that new folder and use **Add file → Upload files** for your `.fx` and
+4. Open that new folder and use **Add file в†’ Upload files** for your `.fx` and
    image. Commit them to the same branch. You can also create/paste a text `.fx`
    through **Create new file**.
 5. Check the filenames and folder. All referenced files must be together, without
@@ -138,8 +138,8 @@ keep `textures`, and set `kind` to `effect`.
 
 ## 3. Open your pull request and add its link
 
-1. In your fork, click **Contribute → Open pull request**. Alternatively open the
-   official repository's **Pull requests → New pull request → compare across forks**.
+1. In your fork, click **Contribute в†’ Open pull request**. Alternatively open the
+   official repository's **Pull requests в†’ New pull request в†’ compare across forks**.
 2. Check **base repository** is `InfinityPR/SAFG-World`, **base** is `main`, and
    **head/compare** is your fork and submission branch.
 3. Give it a clear title, such as `Skin livery: my SWAT design (model 285)`.
@@ -222,6 +222,10 @@ not personal donation purchases.
    also requires Level 4. Bases require the submitted level/size allowance.
    Paid level requirements still apply. A pending/denied edit leaves the previous
    approved settings active. Existing manually placed bases stay untouched.
+
+Base object textures can be bundled with the map in the same PR; see the
+[base textures guide](../bases/README.md#optional-base-object-textures). Enter the
+same base key/link in game; no separate shader request is needed.
 
 See the [full map format and limits](../README.md#base-maps). Contact staff if your
 map requires unsupported scripting or if an existing manually placed base needs
