@@ -1,1 +1,9 @@
-
+{
+  "target": "skin",
+  "model": 292,
+  "kind": "livery",
+  "github": "https://github.com/InfinityPR/SAFG-World/pull/123",
+  "textures": ["cesar"],
+  "image": "yardies_cesar.png",
+  "uniform": "gTexture"
+}
