@@ -1,0 +1,11 @@
+{
+  "organization": "Yardies",
+  "target": "skin",
+  "kind": "livery",
+  "model": 292,
+  "github": "https://github.com/InfinityPR/SAFG-World/pull/55",
+  "textures": [
+    "cesar"
+  ],
+  "image": "Yardies_Cesar.png"
+}
